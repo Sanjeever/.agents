@@ -39,16 +39,6 @@
       "pluginName": "humanizer",
       "installedAt": "2026-12-01T02:40:28.732Z",
       "updatedAt": "2026-12-01T02:40:28.732Z"
-    },
-    "stitch::extract-design-md": {
-      "source": "google-labs-code/stitch-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/google-labs-code/stitch-skills.git",
-      "ref": "main",
-      "skillPath": "plugins/stitch-design/skills/extract-design-md/SKILL.md",
-      "skillFolderHash": "cbd3c355d6f399ae4ab431611700ef5332d02611",
-      "installedAt": "2026-12-09T07:44:50.200Z",
-      "updatedAt": "2026-12-09T07:44:50.200Z"
     }
   },
   "dismissed": {
