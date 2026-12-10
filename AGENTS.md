@@ -185,6 +185,16 @@
 
 - 默认使用 OpenJDK 17；项目或所用工具明确要求其他版本时，遵循对应要求。
 - 根据项目工具链、`JAVA_HOME` 和实际命令输出确认 JDK，不写死安装路径。
+- 禁止声明 `record`。使用独立文件中的顶层 Java POJO，配合 Lombok 注解（如 `@Data`）。替换已有 `record` 时，保留校验注解与既有序列化字段。
+- 禁止声明嵌套类型或使用匿名类，包括静态成员类、内部类、局部类、匿名类，以及嵌套接口、枚举和注解类型。将这些类型拆到同包独立文件中，优先使用包级可见性。可以引用第三方库已有的嵌套类型。
+- 禁止使用 `var`。局部变量和 try-with-resources 资源须写明类型。Lambda 参数可以省略类型，显式声明时须写明具体类型。
+
+### MyBatis Mapper
+
+- 自定义 SQL 必须写在 Mapper XML 中。Mapper 接口禁止使用 `@Select`、`@Insert`、`@Update`、`@Delete`、对应的 `*Provider` 注解或 `@SelectKey`。
+- Mapper 接口放在所属模块的 `mapper` 包下，接口使用 `@Mapper`，方法参数使用 `@Param`。
+- XML 文件放在同模块的 `src/main/resources/mapper/<接口名>.xml`，直接位于 `mapper` 目录下，文件名须匹配 `classpath*:/mapper/*Mapper.xml`。
+- XML 的 `namespace` 使用 Mapper 接口的全限定名，语句 `id` 与接口方法名一致。列名和别名遵循下方 SQL 命名规则。
 
 ## SQL
 
