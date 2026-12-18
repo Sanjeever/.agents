@@ -39,6 +39,16 @@
       "pluginName": "humanizer",
       "installedAt": "2026-12-01T02:40:28.732Z",
       "updatedAt": "2026-12-01T02:40:28.732Z"
+    },
+    "collage-cover-design": {
+      "source": "ChefZihengChen/collage-cover-design",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/ChefZihengChen/collage-cover-design.git",
+      "commit": "3da827a5833bc6dace9bfc72f697a58102df4dc9",
+      "skillPath": "skills/collage-cover-design/SKILL.md",
+      "skillFolderHash": "cb3d386e417236f8ab62774dfdd29abdaa5584d4",
+      "installedAt": "2026-12-18T06:58:58.038Z",
+      "updatedAt": "2026-12-18T06:58:58.038Z"
     }
   },
   "dismissed": {
