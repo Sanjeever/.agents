@@ -1,0 +1,13 @@
+{
+  "name": "pi-personal",
+  "private": true,
+  "type": "module",
+  "pi": {
+    "extensions": ["./extensions"],
+    "themes": ["./themes"]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  }
+}
