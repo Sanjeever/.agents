@@ -1,56 +1,4 @@
 {
-  "version": 3,
-  "skills": {
-    "modern-web-guidance": {
-      "source": "GoogleChrome/modern-web-guidance",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/GoogleChrome/modern-web-guidance.git",
-      "skillPath": "skills/modern-web-guidance/SKILL.md",
-      "skillFolderHash": "2bafd62db079eae1a4b6c34d0af4f9c3490266a2",
-      "installedAt": "2026-11-13T00:46:23.035Z",
-      "updatedAt": "2026-11-13T00:46:23.035Z"
-    },
-    "hallmark": {
-      "source": "Nutlope/hallmark",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/Nutlope/hallmark.git",
-      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
-      "skillPath": "skills/hallmark/SKILL.md",
-      "skillFolderHash": "ac6d58803694c4b4c31567b6e1e47dd75fce8819",
-      "pluginName": "hallmark",
-      "installedAt": "2026-11-23T12:06:33.759Z",
-      "updatedAt": "2026-11-23T12:06:33.759Z"
-    },
-    "code-review-excellence": {
-      "source": "wshobson/agents",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/wshobson/agents.git",
-      "skillPath": "plugins/developer-essentials/skills/code-review-excellence/SKILL.md",
-      "skillFolderHash": "eb067e9432b526fe6a13cea53be60ad6f853fced",
-      "installedAt": "2026-11-27T09:13:03.249Z",
-      "updatedAt": "2026-11-27T09:13:03.249Z"
-    },
-    "humanizer": {
-      "source": "blader/humanizer",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/blader/humanizer.git",
-      "skillPath": "SKILL.md",
-      "skillFolderHash": "a32f24407364c74c812b43c15926d638bee1e072",
-      "pluginName": "humanizer",
-      "installedAt": "2026-12-01T02:40:28.732Z",
-      "updatedAt": "2026-12-01T02:40:28.732Z"
-    },
-    "collage-cover-design": {
-      "source": "ChefZihengChen/collage-cover-design",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/ChefZihengChen/collage-cover-design.git",
-      "commit": "3da827a5833bc6dace9bfc72f697a58102df4dc9",
-      "skillPath": "skills/collage-cover-design/SKILL.md",
-      "skillFolderHash": "cb3d386e417236f8ab62774dfdd29abdaa5584d4",
-      "installedAt": "2026-12-18T06:58:58.038Z",
-      "updatedAt": "2026-12-18T06:58:58.038Z"
-    }
-  },
   "dismissed": {
     "findSkillsPrompt": true
   },
@@ -68,5 +16,97 @@
     "opencode",
     "warp",
     "zed"
-  ]
+  ],
+  "skills": {
+    "code-review-excellence": {
+      "installedAt": "2026-11-27T09:13:03.249Z",
+      "skillFolderHash": "eb067e9432b526fe6a13cea53be60ad6f853fced",
+      "skillPath": "plugins/developer-essentials/skills/code-review-excellence/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/wshobson/agents.git",
+      "updatedAt": "2026-11-27T09:13:03.249Z"
+    },
+    "collage-cover-design": {
+      "commit": "3da827a5833bc6dace9bfc72f697a58102df4dc9",
+      "installedAt": "2026-12-18T06:58:58.038Z",
+      "skillFolderHash": "cb3d386e417236f8ab62774dfdd29abdaa5584d4",
+      "skillPath": "skills/collage-cover-design/SKILL.md",
+      "source": "ChefZihengChen/collage-cover-design",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/ChefZihengChen/collage-cover-design.git",
+      "updatedAt": "2026-12-18T06:58:58.038Z"
+    },
+    "hallmark": {
+      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "installedAt": "2026-11-23T12:06:33.759Z",
+      "pluginName": "hallmark",
+      "skillFolderHash": "ac6d58803694c4b4c31567b6e1e47dd75fce8819",
+      "skillPath": "skills/hallmark/SKILL.md",
+      "source": "Nutlope/hallmark",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Nutlope/hallmark.git",
+      "updatedAt": "2026-11-23T12:06:33.759Z"
+    },
+    "humanizer": {
+      "installedAt": "2026-12-01T02:40:28.732Z",
+      "pluginName": "humanizer",
+      "skillFolderHash": "a32f24407364c74c812b43c15926d638bee1e072",
+      "skillPath": "SKILL.md",
+      "source": "blader/humanizer",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/blader/humanizer.git",
+      "updatedAt": "2026-12-01T02:40:28.732Z"
+    },
+    "modern-web-guidance": {
+      "installedAt": "2026-11-13T00:46:23.035Z",
+      "skillFolderHash": "2bafd62db079eae1a4b6c34d0af4f9c3490266a2",
+      "skillPath": "skills/modern-web-guidance/SKILL.md",
+      "source": "GoogleChrome/modern-web-guidance",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/GoogleChrome/modern-web-guidance.git",
+      "updatedAt": "2026-11-13T00:46:23.035Z"
+    },
+    "transitions-dev": {
+      "commit": "c9e195088f3d7018d29f859e0e6d1d7d8634355a",
+      "installedAt": "2026-12-22T01:47:48.058Z",
+      "skillFolderHash": "0d5c1ad80404fb745b7028de91fe10dcdcd32137",
+      "skillPath": "skills/transitions-dev/SKILL.md",
+      "source": "Jakubantalik/transitions.dev",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Jakubantalik/transitions.dev.git",
+      "updatedAt": "2026-12-22T01:47:48.058Z"
+    },
+    "transitions-ds": {
+      "commit": "c9e195088f3d7018d29f859e0e6d1d7d8634355a",
+      "installedAt": "2026-12-22T01:47:48.058Z",
+      "skillFolderHash": "63420b27691acdd17b96f372e9b73e1246f4b4c8",
+      "skillPath": "skills/transitions-ds/SKILL.md",
+      "source": "Jakubantalik/transitions.dev",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Jakubantalik/transitions.dev.git",
+      "updatedAt": "2026-12-22T01:47:48.058Z"
+    },
+    "transitions-polish": {
+      "commit": "c9e195088f3d7018d29f859e0e6d1d7d8634355a",
+      "installedAt": "2026-12-22T01:47:48.058Z",
+      "skillFolderHash": "25c1adb387f6cd2d9d5052b9b0b20f1183ef2c25",
+      "skillPath": "skills/transitions-polish/SKILL.md",
+      "source": "Jakubantalik/transitions.dev",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Jakubantalik/transitions.dev.git",
+      "updatedAt": "2026-12-22T01:47:48.058Z"
+    },
+    "transitions-ui-generation": {
+      "commit": "c9e195088f3d7018d29f859e0e6d1d7d8634355a",
+      "installedAt": "2026-12-22T01:47:48.058Z",
+      "skillFolderHash": "d5d907e60442889ccbbceab87719cc9e2bcf86ac",
+      "skillPath": "skills/transitions-ui-generation/SKILL.md",
+      "source": "Jakubantalik/transitions.dev",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Jakubantalik/transitions.dev.git",
+      "updatedAt": "2026-12-22T01:47:48.058Z"
+    }
+  },
+  "version": 3
 }
