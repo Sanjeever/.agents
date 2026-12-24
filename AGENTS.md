@@ -3,8 +3,9 @@
 - 用户级提示词统一维护在 `~/.agents/AGENTS.md`。以下路径均为指向本文件的符号链接。
   - Codex 使用 `~/.codex/AGENTS.md`。
   - Pi 使用 `~/.pi/agent/AGENTS.md`。
+  - Percho 使用 `~/.percho/agent/AGENTS.md`。
   - Antigravity CLI（`agy`）使用 `~/.gemini/AGENTS.md`。
-- 技能统一维护在 `~/.agents/skills`。Pi 直接读取该目录，其他客户端通过原生发现机制或目录链接复用。
+- 技能统一维护在 `~/.agents/skills`。Pi 和 Percho 直接读取该目录，其他客户端通过原生发现机制或目录链接复用。
 
 ## 目标与判断
 
