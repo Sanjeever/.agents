@@ -259,47 +259,101 @@ if __name__ == "__main__":
     main()
 ```
 
-## 7. 创建新 Word 文档
+## 7. 创建新 Word 文档（正式书面报告版式）
+
+生成 Word 文档默认采用国内正式书面报告的版式。除用户明确要求其他风格外，先调用技能内 `scripts/docx_formal_style.py` 的 `apply_formal_report_style(doc)`，再写入内容。
+
+### 版式要求
+
+- 全文纯黑文字、白色背景，涵盖各级标题、正文、表格、页眉页脚及页码。禁止主题强调色、彩色底纹、装饰性横线、色块和图标。
+- 内容层级靠字号、字重、段落间距和缩进区分。
+- 中文正文用宋体，英文和数字用 Times New Roman，各级标题用黑体。
+- 直接修改 Word 内置样式（Normal、Heading 1-9、Title、Subtitle、Caption、Header、Footer、Table Grid），不逐段加直接格式；之后在 Word 中新增同级标题或正文时保持相同格式。
+
+默认参数集中在模块顶部常量，需要调整时改常量，不在生成脚本里散写格式：
+
+| 项目 | 默认值 |
+|---|---|
+| 页面 | A4，上下边距 2.54 cm，左右边距 3.17 cm |
+| 正文 Normal | 宋体 / Times New Roman，小四 12 pt，1.5 倍行距，两端对齐，首行缩进 2 字符，段前段后 0 |
+| 一级标题 | 黑体三号 16 pt，加粗，居中，段前 18 pt，段后 12 pt |
+| 二级标题 | 黑体四号 14 pt，加粗，左对齐，段前 12 pt，段后 6 pt |
+| 三级及以下标题 | 黑体小四 12 pt，加粗，左对齐，段前 10/8 pt，段后 4 pt |
+| 文档标题 Title | 黑体二号 22 pt，加粗，居中 |
+| 表格文字 | 宋体 / Times New Roman，五号 10.5 pt，单倍行距，无首行缩进；表头居中加粗，Table Grid 黑色细框线，无底纹，首行跨页重复 |
+| 页眉页脚 | 宋体 / Times New Roman，小五 9 pt，居中；页脚居中 PAGE 域 |
+| 题注 Caption | 宋体 / Times New Roman，五号 10.5 pt，居中，无首行缩进 |
+
+### 生成示例
+
+`SKILL_DIR` 写读取本技能时确认的绝对路径，不照抄示例里的路径。
 
 ```python
 # /// script
 # requires-python = ">=3.10"
 # dependencies = ["python-docx"]
 # ///
+import sys
 from pathlib import Path
+
 import docx
 
+SKILL_DIR = Path(r"C:\Users\Sanjeev\.agents\skills\office-files")  # 替换为本技能实际目录
+sys.path.insert(0, str(SKILL_DIR / "scripts"))
+from docx_formal_style import (
+    add_formal_body,
+    add_formal_table,
+    apply_formal_report_style,
+    check_formal_style,
+)
+
 WORKDIR = Path.cwd()
+
 
 def main():
     output_path = WORKDIR / "output.docx"
 
     doc = docx.Document()
+    apply_formal_report_style(doc)
+
     doc.add_heading("项目汇报", level=1)
-    doc.add_paragraph("这里是正文第一段。")
+    add_formal_body(doc, "这里是正文第一段，自动首行缩进 2 字符。")
 
     doc.add_heading("一、项目概况", level=2)
-    doc.add_paragraph("这里是项目概况内容。")
+    add_formal_body(doc, "正文中的 English 和数字 2024 自动使用 Times New Roman。")
 
-    table = doc.add_table(rows=3, cols=2)
-    table.style = "Table Grid"
+    doc.add_heading("（一）实施情况", level=3)
+    add_formal_body(doc, "三级标题下的正文。")
 
-    data = [
-        ["名称", "数值"],
-        ["事项 A", "100"],
-        ["事项 B", "200"],
-    ]
-
-    for ri, row_data in enumerate(data):
-        for ci, value in enumerate(row_data):
-            table.rows[ri].cells[ci].text = value
+    add_formal_table(
+        doc,
+        [
+            ["名称", "数值"],
+            ["事项 A", "100"],
+            ["事项 B", "200"],
+        ],
+        col_widths_cm=[6, 6],
+    )
 
     doc.save(str(output_path))
+
+    problems = check_formal_style(output_path)
+    if problems:
+        raise RuntimeError("版式校验未通过：" + "；".join(problems))
     print(f"已创建：{output_path}")
+
 
 if __name__ == "__main__":
     main()
 ```
+
+### 说明
+
+- 正文段落统一用 `add_formal_body(doc, text)`（内部走 Normal 样式）；不要手动设 `run.font.color`、底纹或段落边框。
+- 表格统一用 `add_formal_table(doc, data)`，自带 Table Grid 样式、黑色细框线和表头处理。
+- 仅当任务要求统一已有文档的版式时，才对读入的 `doc` 调用 `apply_formal_report_style(doc)`；只改内容时保持原样式。
+- 保存后跑 `check_formal_style(path)`，确认无主题色、底纹、段落边框、高亮和非黑色文字。
+- 用户未要求时不添加图标、色块和装饰性元素。
 
 ## 8. 限制速查
 

@@ -11,7 +11,7 @@ description: "读取、提取、修改、创建或转换 Office 文件，包括 
 
 ## 参考文件路由
 
-- Word `.docx`：读取 `references/word.md`
+- Word `.docx`：读取 `references/word.md`。创建 Word 文档默认采用国内正式书面报告版式，使用 `scripts/docx_formal_style.py`，详见 `references/word.md` 第 7 节
 - PowerPoint `.pptx`：读取 `references/powerpoint.md`
 - Excel `.xlsx`、CSV、数据分析：读取 `references/excel.md`
 - Office ↔ PDF、批量转换：读取 `references/conversion.md`
